@@ -1,23 +1,15 @@
-TALLER VR LICEO - META QUEST 2
+Sitio web: Taller Meta Quest 2
 
 Contenido:
-- index.html -> guía visual paso a paso
-- registro.html -> registro de clase
-- css/styles.css -> estilos
-- js/app.js -> accesibilidad y comportamiento general
-- js/registro.js -> lógica de registros con exportación CSV
-- assets/img -> imágenes SVG incluidas
+- index.html: portada + infografía interactiva + paso a paso
+- registro.html: registro de estudiantes y actividad del día
+- styles.css: estilos generales
+- script.js: accesibilidad, idioma, tema, narración, búsqueda
+- registro.js: guardado local, tabla, exportación CSV
+- manifest.webmanifest + sw.js: soporte PWA básico
 
-Cómo usar:
-1. Descomprime la carpeta.
-2. Abre index.html en tu navegador.
-3. Para usar todas las funciones offline/PWA, sube el sitio a un hosting o ábrelo mediante un servidor local.
-
-Sugerencia rápida con VS Code:
-- Instala Live Server.
-- Abre la carpeta.
-- Ejecuta "Open with Live Server".
-
-Notas:
-- El registro guarda la información en el navegador local.
-- Exporta el archivo CSV para respaldar los datos.
+Uso:
+1. Abrir index.html en navegador.
+2. Para desplegarlo en un hosting, subir toda la carpeta respetando la estructura.
+3. El registro de clase guarda datos en el navegador del equipo donde se usa.
+4. Exportar CSV desde la página registro.html para respaldo en Excel o Google Sheets.
