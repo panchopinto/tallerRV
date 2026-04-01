@@ -1,0 +1,17 @@
+{
+  "name": "Taller VR Liceo - Meta Quest 2",
+  "short_name": "Taller VR",
+  "description": "Guía visual y registro de clase para talleres de realidad virtual con Meta Quest 2.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "./assets/img/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

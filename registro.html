@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Registro de Clase | Taller VR Liceo</title>
+  <meta name="description" content="Página de registro de clase para talleres de realidad virtual con Meta Quest 2.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/img/icon-512.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./index.html" aria-label="Inicio">
+        <span class="brand-badge">📝</span>
+        <span>Registro de Clase · Taller VR</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="./index.html">Volver a la guía</a>
+        <a href="#formulario">Formulario</a>
+        <a href="#registros">Registros</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-mini">
+      <div class="container hero-mini-grid">
+        <div class="panel hero-copy" data-fade>
+          <span class="kicker">📚 Organización del taller</span>
+          <h1>Registro digital de estudiantes, curso, equipo y actividad del día.</h1>
+          <p>
+            Usa esta página para dejar evidencia básica del uso de los visores durante la clase.
+            Los datos quedan guardados en este navegador y puedes exportarlos a CSV para abrirlos después en Excel o Google Sheets.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#formulario">➕ Nuevo registro</a>
+            <button class="btn btn-secondary" id="exportCsv" type="button">📤 Exportar CSV</button>
+          </div>
+        </div>
+        <div class="panel hero-visual" data-fade>
+          <img src="./assets/img/registro-hero.svg" alt="Ilustración del módulo de registro de clase del taller de realidad virtual.">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="summary-cards">
+          <article class="summary-card" data-fade>
+            <span class="small">Total registros</span>
+            <strong id="sumTotal">0</strong>
+          </article>
+          <article class="summary-card" data-fade>
+            <span class="small">Cursos distintos</span>
+            <strong id="sumCursos">0</strong>
+          </article>
+          <article class="summary-card" data-fade>
+            <span class="small">Meta Quest usados</span>
+            <strong id="sumQuest">0</strong>
+          </article>
+          <article class="summary-card" data-fade>
+            <span class="small">Actividad más repetida</span>
+            <strong id="sumActividad">—</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="formulario" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Formulario de registro</h2>
+            <p class="lead">Completa los datos del estudiante y del equipo ocupado durante la sesión.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card" data-fade>
+            <form id="registroForm" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="fecha">Fecha</label>
+                  <input id="fecha" name="fecha" type="date" required>
+                </div>
+                <div class="form-field">
+                  <label for="curso">Curso</label>
+                  <select id="curso" name="curso" required>
+                    <option value="">Selecciona un curso</option>
+                    <option>7° Básico</option>
+                    <option>8° Básico</option>
+                    <option>1° Medio</option>
+                    <option>2° Medio</option>
+                    <option>3° Medio</option>
+                    <option>4° Medio</option>
+                    <option>Otro</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="nombres">Nombres</label>
+                  <input id="nombres" name="nombres" type="text" placeholder="Ej.: Florencia" required>
+                </div>
+                <div class="form-field">
+                  <label for="apellidos">Apellidos</label>
+                  <input id="apellidos" name="apellidos" type="text" placeholder="Ej.: Pérez Soto" required>
+                </div>
+                <div class="form-field">
+                  <label for="metaQuest">N.º de Meta Quest 2</label>
+                  <input id="metaQuest" name="metaQuest" type="text" placeholder="Ej.: 05" required>
+                </div>
+                <div class="form-field">
+                  <label for="actividad">Actividad del día</label>
+                  <input id="actividad" name="actividad" type="text" placeholder="Ej.: First Steps / Museo VR / Simulación" required>
+                </div>
+                <div class="form-field" style="grid-column:1 / -1;">
+                  <label for="observaciones">Observaciones</label>
+                  <textarea id="observaciones" name="observaciones" placeholder="Ej.: Necesitó apoyo inicial con controles, muy buena participación, pausa breve, etc."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit"><span class="label">Guardar registro</span></button>
+                <button class="btn btn-secondary" type="button" id="todayDefault">📅 Fecha de hoy</button>
+                <button class="btn btn-ghost" type="reset" onclick="setTimeout(()=>document.getElementById('registroForm').dataset.editingId='',0)">Limpiar</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card" data-fade>
+            <h3>Uso sugerido durante la clase</h3>
+            <ul>
+              <li>Registra a cada estudiante antes o después de usar el visor.</li>
+              <li>Anota el número del equipo para saber qué Meta Quest ocupó.</li>
+              <li>Escribe la actividad del día para dejar trazabilidad pedagógica.</li>
+              <li>Agrega observaciones breves si hubo apoyo, pausa o incidencias.</li>
+            </ul>
+            <div class="notice" style="margin-top:1rem;">
+              <strong>Sugerencia docente:</strong> al finalizar la sesión exporta el CSV y súbelo a tu Google Drive o ábrelo en Google Sheets para llevar historial de cursos y actividades.
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-secondary" type="button" id="duplicateLast">📎 Duplicar último registro</button>
+              <button class="btn btn-ghost" type="button" id="clearAll">🧹 Borrar todo</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="registros" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Listado de registros</h2>
+            <p class="lead">Puedes buscar por nombre, curso, actividad o número de equipo.</p>
+          </div>
+        </div>
+
+        <div class="card" data-fade>
+          <div class="search-row">
+            <label class="sr-only" for="searchInput">Buscar</label>
+            <input id="searchInput" type="search" placeholder="Buscar estudiante, curso, actividad o Meta Quest...">
+          </div>
+
+          <div id="emptyState" class="empty-state" style="margin-top:1rem;">
+            Aún no hay registros guardados en este navegador.
+          </div>
+
+          <div class="table-wrap" style="margin-top:1rem;">
+            <table aria-label="Tabla de registros del taller">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Estudiante</th>
+                  <th>Curso</th>
+                  <th>Equipo</th>
+                  <th>Actividad</th>
+                  <th>Observaciones</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="registroBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="panel">
+        <strong>Registro de Clase · Taller VR</strong>
+        <p class="small">Los datos se guardan localmente en este navegador. Exporta a CSV para respaldarlos. <span id="year"></span>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="accessibility-fab">
+    <button id="accessibilityToggle" class="accessibility-toggle" aria-label="Abrir herramientas de accesibilidad" aria-expanded="false">⚙️</button>
+    <div id="accessibilityPanel" class="accessibility-panel" aria-label="Herramientas de accesibilidad">
+      <h3>Herramientas de accesibilidad</h3>
+      <p class="small">Ajusta la experiencia visual y activa lectura en voz alta.</p>
+      <div class="control-grid">
+        <button class="btn btn-secondary" id="toggleTheme">🌓 Cambiar tema</button>
+        <button class="btn btn-secondary" id="fontUp">A+ Aumentar texto</button>
+        <button class="btn btn-secondary" id="fontDown">A− Disminuir texto</button>
+        <button class="btn btn-secondary" id="toggleContrast">🔳 Alto contraste</button>
+        <button class="btn btn-secondary" id="toggleGray">◻️ Escala de grises</button>
+        <button class="btn btn-secondary" id="toggleMotion">🎞️ Reducir movimiento</button>
+        <button class="btn btn-secondary" id="readPage">🗣️ Leer página</button>
+        <button class="btn btn-secondary" id="stopReading">⏹️ Detener lectura</button>
+        <button class="btn btn-ghost" id="resetA11y">↺ Restablecer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+  <script src="./js/registro.js"></script>
+</body>
+</html>
